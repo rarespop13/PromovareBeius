@@ -8,6 +8,7 @@ https://rarespop13.github.io/PromovareBeius/
 ## Ce conține
 
 - **Pagina principală** cu video în fundal, logo 3D care se înclină la atingere sau la mișcarea cursorului și istoria clubului sub formă de cronologie
+- **Hartă**: Meciurile următoare și disputate ale echipei(iga III, U19 și U15)
 - **Stadion**: prezentarea stadionului
 - **Galerie**: fotografii cu echipa
 - **Formular de contact** (trimis prin [FormSubmit](https://formsubmit.co))
@@ -23,7 +24,6 @@ Pentru rezultate corecte la video, e mai bine să-l pornești printr-un server l
 ## În lucru
 
 - Pagina **Clasament**
-- Pagina **Hartă**
 
 ## Contact
 
