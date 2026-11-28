@@ -47,7 +47,7 @@ a{color:inherit}
 
 #cap{position:fixed;inset:0 0 auto 0;width:100%;height:calc(var(--head) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;
   display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 2px 20px rgba(0,0,0,.3);z-index:1000;color:var(--text); background-color: var(--antet);}
+  box-shadow:0 2px 20px rgba(0,0,0,.3);z-index:1000;color:white; background-color: var(--antet);}
 
 #logoBeius{height:46px;width:auto;cursor:pointer;flex:0 0 auto}
 #cap2{font-size:1.2rem;letter-spacing:.03em;margin:0 auto 0 0;color:var(--on-head);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -132,10 +132,11 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media (max-width:768px){
   #burger{display:block}
   #cap2{font-size:1.1rem}
-  #meniu{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#111;padding:10px 14px 16px;
+  #cap button{margin-left: 0;margin-left: auto;}
+  #meniu{width: 22%;position:absolute;top:100%;left:auto;right:0;flex-direction:column;background:#111;padding:10px 14px 16px;
     transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 12px 24px rgba(0,0,0,.4)}
   #meniu.open{transform:none;opacity:1;visibility:visible}
-  .panoucls{color:#fff;padding:14px 16px;border-radius:12px;font-size:1.2rem}
+  .panoucls{text-align: left; color:#fff;padding:14px 16px;border-radius:12px;font-size:1.2rem}
   .card{padding:26px 20px}
 }
 @media (max-width:520px){
@@ -166,7 +167,7 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
         <nav id="meniu" aria-label="Meniu principal" onclick="this.classList.remove('open')">
             <a class="panoucls" href="#" id="curent">Stadion</a>
             <a class="panoucls" href="#">Clasament</a>
-            <a class="panoucls" href="#">Hartă</a>
+            <a class="panoucls" href="Harta.html">Hartă</a>
             <a class="panoucls" href="gallery.html">Galerie</a>
             <a class="panoucls" href="index.html">Acasă</a>
         </nav>
@@ -229,39 +230,8 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 <div id="lightbox" role="dialog" aria-label="Poză mărită"><img id="pozaMare" alt="" /></div>
 
-<script>
-(function () {
-  var root = document.documentElement, icon = document.getElementById("tema");
 
-  function setTheme(t) {
-    if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    icon.className = t === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon";
-  }
-  var saved = null;
-  try { saved = localStorage.getItem("tema"); } catch (e) {}
-  setTheme(saved === "dark" ? "dark" : "light");
-  document.getElementById("theme-toggle").onclick = function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    setTheme(next);
-    try { localStorage.setItem("tema", next); } catch (e) {}
-  };
-
-  var lb = document.getElementById("lightbox"), big = document.getElementById("pozaMare");
-  document.querySelectorAll("#stadion, #pozele img").forEach(function (img) {
-    img.addEventListener("click", function () { big.src = img.src; big.alt = img.alt; lb.classList.add("open"); });
-  });
-  lb.onclick = function () { lb.classList.remove("open"); };
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
-
-  var els = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
-    }, { threshold: 0.12 });
-    els.forEach(function (el) { io.observe(el); });
-  } else els.forEach(function (el) { el.classList.add("in"); });
-})();
-</script>
 
 </body>
+<script src="js.js"></script>
 </html>
