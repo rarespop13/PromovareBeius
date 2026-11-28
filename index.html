@@ -178,96 +178,7 @@
       </div>
       <a class="scrollhint" href="#istorie" aria-label="Mergi la istorie"><i class="fa-solid fa-chevron-down"></i></a>
     </section>
-    <script>
-      (function () {
-        var bg = document.getElementById("csbBg");
-        var snd = document.getElementById("csbSound");
-        if (snd)
-          snd.addEventListener("click", function () {
-            bg.muted = !bg.muted;
-            snd.classList.toggle("unmuted", !bg.muted);
-          });
 
-        var p = bg.play();
-        if (p && p.catch)
-          p.catch(function () {
-            var start = function () {
-              bg.play();
-            };
-            document.addEventListener("click", start, { once: true });
-            document.addEventListener("touchstart", start, { once: true });
-          });
-
-        var wrap = document.getElementById("csbWrap"),
-          logo = document.getElementById("csbLogo");
-        var MAX = 10,
-          DEPTH = 9,
-          STEP = 2;
-
-        var face = logo.querySelector(".face");
-        for (var i = DEPTH; i >= 1; i--) {
-          var d = face.cloneNode();
-          d.className = "depth";
-          d.alt = "";
-          d.setAttribute("aria-hidden", "true");
-          d.style.transform = "translateZ(" + -i * STEP + "px)";
-          logo.insertBefore(d, face);
-        }
-
-        var tx = 0,
-          ty = 0,
-          cx = 0,
-          cy = 0,
-          raf = null;
-        var reduce = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        function frame() {
-          cx += (tx - cx) * 0.12;
-          cy += (ty - cy) * 0.12;
-          logo.style.transform =
-            "rotateX(" + cy + "deg) rotateY(" + cx + "deg)";
-          logo.style.setProperty("--gx", 50 + cx * 2.5 + "%");
-          logo.style.setProperty("--gy", 30 - cy * 2.5 + "%");
-          raf =
-            Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01
-              ? requestAnimationFrame(frame)
-              : null;
-        }
-        function kick() {
-          if (!raf) raf = requestAnimationFrame(frame);
-        }
-
-        function move(e) {
-          if (reduce) return;
-          var r = wrap.getBoundingClientRect();
-          tx = (((e.clientX - r.left) / r.width) * 2 - 1) * MAX;
-          ty = -(((e.clientY - r.top) / r.height) * 2 - 1) * MAX;
-          kick();
-        }
-        wrap.addEventListener("pointermove", move);
-        wrap.addEventListener("pointerdown", move);
-        wrap.addEventListener("pointerleave", function () {
-          tx = ty = 0;
-          kick();
-        });
-        var hero = document.querySelector(".csb-hero");
-        function fitHero() {
-          var top = hero.getBoundingClientRect().top + window.pageYOffset; // height of everything above the hero
-          document.documentElement.style.setProperty("--cap-h", top + "px");
-        }
-        fitHero();
-        window.addEventListener("load", fitHero);
-        window.addEventListener("resize", fitHero);
-        window.addEventListener("orientationchange", fitHero);
-        if (document.fonts && document.fonts.ready)
-          document.fonts.ready.then(fitHero);
-        var capEl = document.getElementById("cap");
-        if (capEl && window.ResizeObserver)
-          new ResizeObserver(fitHero).observe(capEl);
-      })();
-    </script>
 
 
 <main>
@@ -325,52 +236,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script>
-    (function () {
-      try {
-        if (
-          !window.Lenis ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        var l = new Lenis({
-          lerp: 0.1,
-          wheelMultiplier: 1,
-          smoothWheel: true,
-        });
-        function raf(t) {
-          l.raf(t);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-          a.addEventListener("click", function (e) {
-            var t = document.querySelector(a.getAttribute("href"));
-            if (!t) return;
-            e.preventDefault();
-            l.scrollTo(t, {
-              duration: 1.5,
-              easing: function (x) {
-                return 1 - Math.pow(1 - x, 4);
-              },
-            });
-          });
-        });
-      } catch (err) { }
-    })();
-    const logo = document.getElementById("logoBeius");
 
-    logo.addEventListener("click", () => {
-      if (window.lenis) {
-        window.lenis.scrollTo(0, {
-          duration: 1.6,
-          easing: (x) => 1 - Math.pow(1 - x, 4),
-        });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  </script>
 </body>
 <script src="js.js"></script>
 
