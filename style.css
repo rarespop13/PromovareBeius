@@ -511,15 +511,12 @@ footer a:hover{color:white;text-decoration:underline}
 @keyframes bob{50%{transform:translateY(8px)}}
 
 @media (max-width: 768px) {
-  #cap.hidden { transform: translateY(-69%); }
-  #burger { display: block; }
   #cap2 { font-size: 1.1rem; }
-  #inapoi { width: 15%; }
-
+  #burger { display: block;}
+  #cap button{margin-left: auto;}
   #meniu {
     position: absolute;
     top: 100%;
-    left: 0;
     right: 0;
     flex-direction: column;
     background: #111;
@@ -530,6 +527,7 @@ footer a:hover{color:white;text-decoration:underline}
     visibility: hidden;
     transform: translateY(-12px);
     transition: transform .3s, opacity .3s, visibility .3s;
+    margin-left: auto;
   }
   #meniu.open {
     opacity: 1;
