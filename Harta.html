@@ -5,155 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CS Bihorul Beiuș – Harta meciurilor</title>
 <style>
-    #cap, #cap * { box-sizing: border-box; }
-header{
-    display: flex;
-    flex-direction: column;
-}
-#cap.hidden { transform: translateY(-70%); }
-
-#cap-zone {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 20px;
-  z-index: 999;
-}
-
-#cap button {
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: none;
-  color: var(--text-antet);
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: background .2s;
-  margin-left: auto;
-}
-#cap button:hover { background: rgba(255, 255, 255, .2); }
-
-#tema { color: var(--text-antet); }
-
-#inapoi {
-  margin-left: 1%;
-  height: 50%;
-  width: 5%;
-  cursor: pointer;
-  transition: transform 0.4s ease;
-}
-#inapoi:hover { transform: scale(1.15); }
-
-#logoBeius {
-  height: 60px;
-  width: auto;
-  margin: 0;
-  cursor: pointer;
-}
-#curent{
-    border-radius: 5px;
-    background:rgba(255, 255, 255, 0.215)
-}
-
-.panoucls:hover,
-.panoucls:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-.panoucls p {
-  font-size: 1.5em;
-  color: var(--text);
-}
-.panoucls:hover p { text-decoration: underline; }
-.ctrl{
-    margin-top: 5%;
-}
-#cap {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 65px;
-    padding: 5px 15px;
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-
-    background: var(--antet);
-    color: var(--text-antet);
-    box-shadow: 0 2px 20px rgba(0,0,0,.3);
-    z-index: 2000;
-}
-
-#logoBeius {
-    height: 48px;
-    width: auto;
-}
-
-#cap2 {
-    display: block;
-    font-size: 1.2rem;
-    margin-left: 10px;
-}
-
-#theme-toggle {
-    margin-left: auto;
-}
-
-#burger {
-    display: block;
-    width: 45px;
-    height: 45px;
-    margin-left: 8px;
-    font-size: 1.6rem;
-    background: transparent;
-    border: none;
-    color: var(--text-antet);
-    color: red;
-}
-
-#meniu {
-    display: none;
-    position: absolute;
-    top: 65px;
-    right: 12px;
-
-    width: 220px;
-    padding: 10px;
-
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-
-    background: var(--antet);
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.35);
-}
-
-#meniu.open {
-    display: flex;
-}
-
-.panoucls {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    font-size: 1.1rem;
-    text-align: left;
-    color: var(--text-antet);
-    text-decoration: none;
-    border-radius: 8px;
-}
-
-.panoucls:hover {
-    background: rgba(255,255,255,.15);
-}
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-layer{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;outline-offset:1px}
 .leaflet-tile,.leaflet-marker-icon{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -180,12 +31,16 @@ header{
 .leaflet-bar a:first-child{border-radius:4px 4px 0 0}.leaflet-bar a:last-child{border-radius:0 0 4px 4px;border-bottom:0}
 .leaflet-bar a:hover{background:#242b32}.leaflet-bar a.leaflet-disabled{opacity:.4;cursor:default}
 .leaflet-control-attribution{background:rgba(11,13,15,.75);color:#9aa5b1;font-size:11px;padding:0 5px}
-.leaflet-control-attribution a{color:#46d100;text-decoration:none}
+.leaflet-control-attribution a{color:#ef4444;text-decoration:none}
 .leaflet-container{background:#0f1316;background-image:linear-gradient(#1a2026 1px,transparent 1px),linear-gradient(90deg,#1a2026 1px,transparent 1px);background-size:48px 48px}
 html,body{height:100%}body{height:100%}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
 :root{--bg:#0b0d0f;--card:#14181c;--line:#242b32;--txt:#f3f5f7;--mut:#9aa5b1;
-  --g:#b30000;--win:#22c55e;--draw:#8b949e;--loss:#ef4444}
+  --g:#e11d2e;--win:#22c55e;--draw:#8b949e;--loss:#ef4444}
+[data-theme="dark"] {
+  --g:hsl(198, 78%, 47%);
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-rows:auto 1fr auto;height:100dvh;background:var(--bg);
@@ -209,7 +64,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--g)}
 
 main{display:grid;grid-template-columns:1fr 400px;min-height:0}
 #map{min-height:0;background:#111}
-/* Hartă întunecată pe baza dalelor OpenStreetMap (doar filtru CSS) */
+
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 .leaflet-container{font:inherit}
 
@@ -255,200 +110,228 @@ main{display:grid;grid-template-columns:1fr 400px;min-height:0}
 .empty-msg{color:var(--mut);font-size:.9rem}
 footer{padding:6px 16px;font-size:.72rem;color:var(--mut);border-top:1px solid var(--line)}
 
-#cap {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 65px;
-    padding: 5px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    z-index: 2000;
-    background: var(--antet);
-}
-
-#cap2 {
-    display: block;
-    margin: 0;
-    font-size: 1.3rem;
-}
-
-#burger {
-    display: block !important;
-    margin-left: auto !important;
-    width: 44px;
-    height: 44px;
-    font-size: 27px;
-    color: white;
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-#meniu {
-    display: none;
-    position: absolute;
-    top: 65px;
-    right: 10px;
-    width: 220px;
-    padding: 10px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 8px 25px #0008;
-}
-
-#meniu.open {
-    display: flex;
-}
-
-#meniu .panoucls {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-    text-align: left;
-    border-radius: 8px;
-}
-
-#meniu .panoucls:hover {
-    background: rgba(255,255,255,.1);
-}
-
-#cap #theme-toggle {
-    margin-left: 0;
-}
-.top {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
-    padding: 8px 16px;
-}
-
-#cap {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: auto;
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-#logoBeius {
-    height: 45px;
-    width: auto;
-    margin: 0  ;
-}
-
-#burger {
-    flex: 0 0 44px;
-    margin: 0;
-}
-
-#meniu {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    width: 220px;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    z-index: 3000;
-}
-
-#meniu.open {
-    display: flex;
-}
-
-
-.ctrl {
-    flex: 1;
-    min-width: 0;
-    width: auto;
-    margin-top: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-}
-
-@media (max-width: 1100px) {
-    .top {
-        flex-wrap: wrap;
-    }
-
-    .ctrl {
-        flex-wrap: wrap;
-    }
-}
 @media (max-width:800px){
   main{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .panel{max-height:45dvh;border-left:0;border-top:1px solid var(--line);animation-name:up}
   .panel.empty{display:none}
   .brand small{display:none}
   .ctrl button,.ctrl select,.chip{font-size:.8rem;padding:5px 9px}
-  .ctrl{justify-content: left; width: 100%;}
   @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
 
+:root{--bg:#0b0607;--card:#17100f;--line:#2e1a1d;--g:#e30b2b;--loss:#ff7a85}
+body{background:radial-gradient(1100px 480px at 85% -10%,rgba(227,11,43,.28),transparent 60%),#0b0607}
+.top{position:relative;background:linear-gradient(100deg,#a80019 0%,#e30b2b 55%,#86001a 100%);
+  border-bottom:3px solid #fff;box-shadow:0 6px 26px rgba(227,11,43,.4)}
+.top::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 14px,transparent 14px 28px)}
+.brand h1{text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem}
+.brand small{color:#ffd9de}
+.logo{background:#fff;color:#e30b2b;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.top button,.top select,.top .chip{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.4);color:#fff}
+.top button:hover,.top select:hover{background:#fff;color:#b3001b;border-color:#fff}
+.top .next{background:#fff;color:#b3001b;font-weight:700;border-color:#fff}
+.top .next:hover{background:#ffe9ec}
+select option{color:#111;background:#fff}
+
+.leaflet-container{background-color:#0d0809;
+  background-image:linear-gradient(#1f1215 1px,transparent 1px),linear-gradient(90deg,#1f1215 1px,transparent 1px)}
+.leaflet-bar a{background:#17100f}.leaflet-bar a:hover{background:var(--g)}
+.pin i{background:#fff;border-color:var(--g);box-shadow:0 0 0 2px #fff,0 0 14px rgba(227,11,43,.9)}
+.pin span{background:rgba(11,6,7,.82);padding:1px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.pin.home i{background:var(--g);border-color:#fff;display:grid;place-items:center;color:#fff;font-size:15px;
+  box-shadow:0 0 0 3px var(--g),0 0 22px 4px rgba(227,11,43,.9)}
+.pin.sel i{background:var(--g);border-color:#fff;animation:pulse2 1.4s ease-out infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(227,11,43,.8)}
+  100%{box-shadow:0 0 0 2px #fff,0 0 0 18px rgba(227,11,43,0)}}
+
+.panel{background:linear-gradient(180deg,#150b0d,#0b0607);border-left:3px solid var(--g)}
+.panel h2{font-size:1.4rem;text-transform:uppercase;letter-spacing:.03em}
+.panel h3{color:#fff;display:flex;align-items:center;gap:8px}
+.panel h3::before{content:"";width:18px;height:3px;background:var(--g);box-shadow:0 0 8px var(--g)}
+.info{background:linear-gradient(135deg,#1e1215,#120a0b);border-color:#3a1c21}
+.tabs button.on,.seg button.on{background:#fff;color:#b3001b;border-color:#fff}
+.match{background:linear-gradient(135deg,#1b1113,#120a0b);border-left-width:5px;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .18s,box-shadow .18s;animation:rise .35s both}
+.match:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(227,11,43,.28)}
+.match:nth-child(2){animation-delay:.06s}.match:nth-child(3){animation-delay:.12s}.match:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.match.upcoming{border-left-color:#fff}
+.score,.vs{background:#fff;color:#111;font-weight:800;letter-spacing:.04em}
+.win .score{background:var(--win);color:#04120a}.draw .score{background:var(--draw);color:#fff}
+.loss .score{background:var(--loss);color:#2a0004}
+footer{background:#0b0607;border-top:1px solid #3a1c21}
+
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px;border:1px solid rgba(255,255,255,.7)}
+.panel h2 .dot{width:14px;height:14px;vertical-align:0}
+
+:root{--head:64px;--text-antet:#fff;--text:var(--txt);padding-top:0;
+  --antet:linear-gradient(100deg,rgba(168,0,25,.96) 0%,rgba(227,11,43,.96) 55%,rgba(134,0,26,.96) 100%)}
+
+#head{position:relative;z-index:1200;padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
+
+#cap, #cap * { box-sizing: border-box; }
+
+#cap {
+  position: fixed;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: calc(var(--head) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--antet);
+  color: #fff;
+  border: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, .3);
+  z-index: 1000;
+  transition: transform 0.4s ease;
+}
+#cap.hidden { transform: translateY(-70%); }
+
+#cap-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  z-index: 999;
+}
+
+#cap button {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-antet);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background .2s;
+  margin-left: auto;
+}
+#cap button:hover { background: rgba(255, 255, 255, .2); }
+
+#tema { color: var(--text-antet); }
+#burger { display: none; }
+
+#inapoi {
+  margin-left: 1%;
+  height: 50%;
+  width: 5%;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+#inapoi:hover { transform: scale(1.15); }
+
+#logoBeius {
+  height: calc(var(--head) - 14px);
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+#curent{
+    border-radius: 5px;
+    background:rgba(255, 255, 255, 0.215)
+}
+#cap2 {
+  display: none;
+  margin-left: auto;
+  margin-right: 2%;
+  font-size: 2.5em;
+  color: var(--text-antet);
+}
+
+#meniu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.panoucls {
+  display: block;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  animation: none;
+  transform: none;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s;
+}
+.panoucls:hover,
+.panoucls:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.panoucls p {
+  font-size: 1.5em;
+  color: var(--text);
+}
+.panoucls:hover p { text-decoration: underline; }
+
+#cap button svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cap .logo{width:calc(var(--head) - 14px);height:calc(var(--head) - 14px);font-size:1.4rem}
+.top{justify-content:flex-start;background:var(--card);border-bottom:1px solid var(--line);box-shadow:none}
+.top::after{display:none}
+.top button,.top select,.top .chip{background:var(--bg);border-color:var(--line);color:var(--txt)}
+.top button:hover,.top select:hover{background:var(--g);border-color:var(--g);color:#fff}
+.top .next,.top .next:hover{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.top .next:hover{filter:brightness(1.12)}
+@media (max-width:900px){
+  #burger{display:block}
+  #cap2{display:block;margin:0;font-size:1.3em;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  #meniu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    padding:8px 14px 12px;background:var(--antet);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+  #meniu.open{display:flex}
+  #theme-toggle{margin-left:auto}
+  #burger{margin-left:0}
+}
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="top">
-      <div class="ctrl">
-          <div id="cap">
-              <img src="Poze/logoBeius.png" id="logoBeius" alt="CS Bihorul Beiuș – înapoi sus" />
-              <nav id="meniu" aria-label="Meniu principal" onclick="this.classList.remove('open')">
-                  <a class="panoucls" href="harta.html">Hartă</a>
-                  <a class="panoucls" href="#">Clasament</a>
-                  <a class="panoucls" href="stadium.html">Stadion</a>
-                  <a class="panoucls" href="gallery.html">Galerie</a>
-                  <a class="panoucls" href="index.html">Acasă</a>
-              </nav>
-      <button id="theme-toggle" aria-label="Schimbă tema">
-        <i class="fa-regular fa-moon" id="tema"></i>
-      </button>
-      <button id="burger"
-              aria-label="Deschide meniul"
-              aria-expanded="false"
-              onclick="
-                const m = document.getElementById('meniu');
-                m.classList.toggle('open');
-                this.setAttribute('aria-expanded', m.classList.contains('open'));
-              ">
-        ☰
-      </button>
-      </div>
-          <div class="brand">
-          <div><h1>CS Bihorul Beiuș</h1><small>Liga 3 · U19 · U15 · meciuri directe</small></div>
-        </div>
+  <div id="head">
+  <div id="cap">
+    <img src="Poze/logoBeius.png" id="logoBeius" alt="CS Bihorul Beiuș – înapoi sus" />
+    <h1 id="cap2">CS Bihorul Beiuș</h1>
+    <nav id="meniu" aria-label="Meniu principal">
+        <a class="panoucls" id="curent" href="#" aria-current="page">Hartă</a>
+      <a class="panoucls" href="#">Clasament</a>
+      <a class="panoucls" href="stadium.html">Stadion</a>
+      <a class="panoucls" href="gallery.html">Galerie</a>
+      <a class="panoucls" href="index.html">Acasă</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Schimbă tema"><svg id="tema" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <button id="burger" type="button" aria-label="Deschide meniul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+  <div id="cap-zone"></div>
+  <div class="top">
+    <div class="ctrl">
       <select id="season" aria-label="Competiție"></select>
       <span class="chip" id="count"></span>
       <button id="next" class="chip next" type="button"></button>
       <button id="home" type="button">⌖ Poziția inițială</button>
       <button id="reset" type="button">↺ Resetează harta</button>
     </div>
-  </header>
+  </div>
+</div>
   <main>
     <div id="map" aria-label="Hartă interactivă"></div>
     <aside id="panel" class="panel empty"></aside>
@@ -456,11 +339,6 @@ footer{padding:6px 16px;font-size:.72rem;color:var(--mut);border-top:1px solid v
   <footer id="foot"></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
-    document.querySelectorAll("#meniu a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("meniu").classList.remove("open");
-    });
-});     
 const _HOME_ID = "beius";
 
 const SEN = {
@@ -468,20 +346,22 @@ const SEN = {
     label: "2026–2027",
     updated: "28.11.2026",
     sources: "clasament.ro, Gazeta de Nord-Vest, BIHON, Graiul Maramureșului, Digisport (FRF)",
+
     teams: [
       { id: "beius",   name: "CS Bihorul Beiuș",              city: "Beiuș",         county: "Bihor",     lat: 46.6667, lng: 22.3500, stadium: "Stadionul Municipal „Francisc Matei”" },
-      { id: "dej",     name: "FC Unirea Dej",                 city: "Dej",           county: "Cluj",      lat: 47.1428, lng: 23.8786, stadium: "Stadionul Municipal Dej" },
-      { id: "viitorul",name: "Academia de Fotbal Viitorul Cluj", city: "Cluj-Napoca", county: "Cluj",     lat: 46.7712, lng: 23.6236, stadium: null },
-      { id: "sanatatea",name: "Sănătatea Cluj",               city: "Cluj-Napoca",   county: "Cluj",      lat: 46.7712, lng: 23.6236, stadium: null },
-      { id: "tsa",     name: "ACS Transilvania Sport Academy",city: "Oradea",        county: "Bihor",     lat: 47.0465, lng: 21.9189, stadium: "Baza „Luceafărul”, Sânmartin" },
-      { id: "tasnad",  name: "Unirea Tășnad",                 city: "Tășnad",        county: "Satu Mare", lat: 47.4778, lng: 22.5800, stadium: "Stadionul „Unirea”" },
-      { id: "sighet",  name: "CSM Sighetu Marmației",         city: "Sighetu Marmației", county: "Maramureș", lat: 47.9283, lng: 23.8900, stadium: null },
-      { id: "crisul",  name: "ACSC Crișul Sântandrei",        city: "Sântandrei",    county: "Bihor",     lat: 47.0667, lng: 21.9833, stadium: "Stadionul „Crișul”" },
-      { id: "lotus",   name: "Lotus Băile Felix",             city: "Băile Felix",   county: "Bihor",     lat: 46.9965, lng: 21.9917, stadium: null },
-      { id: "minaur",  name: "CS Minaur Baia Mare",           city: "Baia Mare",     county: "Maramureș", lat: 47.6533, lng: 23.5795, stadium: "Stadionul „Viorel Mateianu”" },
-      { id: "zalau",   name: "SCM Zalău",                     city: "Zalău",         county: "Sălaj",     lat: 47.1911, lng: 23.0572, stadium: null },
-      { id: "recea",   name: "Academica Recea",               city: "Recea",         county: "Maramureș", lat: 47.6900, lng: 23.4700, stadium: null }
+      { id: "dej", colors: ["#ffffff","#1d4ed8"],     name: "FC Unirea Dej",                 city: "Dej",           county: "Cluj",      lat: 47.1428, lng: 23.8786, stadium: "Stadionul Municipal Dej" },
+      { id: "viitorul", colors: ["#1d4ed8"],name: "Academia de Fotbal Viitorul Cluj", city: "Cluj-Napoca", county: "Cluj",     lat: 46.7712, lng: 23.6236, stadium: null },
+      { id: "sanatatea", colors: ["#16a34a"],name: "Sănătatea Cluj",               city: "Cluj-Napoca",   county: "Cluj",      lat: 46.7712, lng: 23.6236, stadium: null },
+      { id: "tsa", colors: ["#ffffff"],     name: "ACS Transilvania Sport Academy",city: "Oradea",        county: "Bihor",     lat: 47.0465, lng: 21.9189, stadium: "Baza „Luceafărul”, Sânmartin" },
+      { id: "tasnad", colors: ["#0b2a6f"],  name: "Unirea Tășnad",                 city: "Tășnad",        county: "Satu Mare", lat: 47.4778, lng: 22.5800, stadium: "Stadionul „Unirea”" },
+      { id: "sighet", colors: ["#d71920"],  name: "CSM Sighetu Marmației",         city: "Sighetu Marmației", county: "Maramureș", lat: 47.9283, lng: 23.8900, stadium: null },
+      { id: "crisul", colors: ["#1d4ed8"],  name: "ACSC Crișul Sântandrei",        city: "Sântandrei",    county: "Bihor",     lat: 47.0667, lng: 21.9833, stadium: "Stadionul „Crișul”" },
+      { id: "lotus", colors: ["#d71920"],   name: "Lotus Băile Felix",             city: "Băile Felix",   county: "Bihor",     lat: 46.9965, lng: 21.9917, stadium: null },
+      { id: "minaur", colors: ["#facc15","#1d4ed8"],  name: "CS Minaur Baia Mare",           city: "Baia Mare",     county: "Maramureș", lat: 47.6533, lng: 23.5795, stadium: "Stadionul „Viorel Mateianu”" },
+      { id: "zalau", colors: ["#d71920","#facc15"],   name: "SCM Zalău",                     city: "Zalău",         county: "Sălaj",     lat: 47.1911, lng: 23.0572, stadium: null },
+      { id: "recea", colors: ["#ffffff","#d71920"],   name: "Academica Recea",               city: "Recea",         county: "Maramureș", lat: 47.6900, lng: 23.4700, stadium: null }
     ],
+
     matches: [
       [1,  "2026-08-29", "18:00", "beius",    "dej",       [2, 0]],
       [2,  "2026-09-04", "17:00", "viitorul", "beius",     [1, 1]],
@@ -508,6 +388,7 @@ const SEN = {
     ]
   }
 };
+
 const HOME_ID = "beius";
 const FM = "Francisc Matei / Beiuş";
 const SRC = "frf-ajf.ro/bihor (AJF Bihor)";
@@ -515,18 +396,17 @@ const SRC = "frf-ajf.ro/bihor (AJF Bihor)";
 const JUN = {
   "U19 · 2026-2027": {
     label: "U19 · 2026–2027", comp: "Juniori U19 Bihor", updated: "28.11.2026", sources: SRC,
+
     teams: [
       { id: "beius",  name: "CS Bihorul Beiuș",            city: "Beiuș",       county: "Bihor", lat: 46.6667, lng: 22.3500, stadium: FM },
-      { id: "vbj",    name: "ACS Viitorul Beiuș Junior",   city: "Beiuș",       county: "Bihor", lat: 46.6667, lng: 22.3500, stadium: null },
-      { id: "alesd",  name: "CS Crișul Aleșd",             city: "Aleșd",       county: "Bihor", lat: 47.0558, lng: 22.3978, stadium: "Crişul / Aleşd" },
-      { id: "ca",     name: "Club Atletic Oradea",         city: "Oradea",      county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: "Cauaceu sintetic / Cauaceu" },
-      { id: "crisana",name: "AFC Crișana Oradea",          city: "Oradea",      county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: "Comunal / Hidişelul de Sus" },
-      { id: "salonta",name: "CS Olimpia Municipal Salonta",city: "Salonta",     county: "Bihor", lat: 46.8000, lng: 21.6667, stadium: "Municipal/Liberty / Salonta" },
-      { id: "stei",   name: "CSO Ștei",                    city: "Ștei",        county: "Bihor", lat: 46.5333, lng: 22.4500, stadium: "Minerul / Ştei" },
-      { id: "vlm",    name: "ACS Unirea Valea lui Mihai",  city: "Valea lui Mihai", county: "Bihor", lat: 47.5167, lng: 22.1500, stadium: "Unirea / Valea lui Mihai" }
+      { id: "alesd", colors: ["#38bdf8"],  name: "CS Crișul Aleșd",             city: "Aleșd",       county: "Bihor", lat: 47.0558, lng: 22.3978, stadium: "Crişul / Aleşd" },
+      { id: "ca", colors: ["#16a34a","#111111"],     name: "Club Atletic Oradea",         city: "Oradea",      county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: "Cauaceu sintetic / Cauaceu" },
+      { id: "crisana", colors: ["#d71920","#1d4ed8"],name: "AFC Crișana Oradea",          city: "Oradea",      county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: "Comunal / Hidişelul de Sus" },
+      { id: "salonta", colors: ["#d71920"],name: "CS Olimpia Municipal Salonta",city: "Salonta",     county: "Bihor", lat: 46.8000, lng: 21.6667, stadium: "Municipal/Liberty / Salonta" },
+      { id: "stei", colors: ["#ffffff","#3b82f6"],   name: "CSO Ștei",                    city: "Ștei",        county: "Bihor", lat: 46.5333, lng: 22.4500, stadium: "Minerul / Ştei" },
+      { id: "vlm", colors: ["#d71920"],    name: "ACS Unirea Valea lui Mihai",  city: "Valea lui Mihai", county: "Bihor", lat: 47.5167, lng: 22.1500, stadium: "Unirea / Valea lui Mihai" }
     ],
     matches: [
-      [1,  "2026-09-09", "17:00", "beius",  "vbj",    null,   "Fără rezultat înregistrat pe AJF", FM],
       [2,  "2026-09-15", "16:00", "alesd",  "beius",  [5, 1]],
       [3,  "2026-09-24", "17:00", "beius",  "ca",     [0, 3]],
       [4,  "2026-09-29", "17:00", "salonta","beius",  [6, 4]],
@@ -550,16 +430,17 @@ const JUN = {
 
   "U15 · 2026-2027": {
     label: "U15 · 2026–2027", comp: "Juniori U15 Bihor", updated: "28.11.2026", sources: SRC,
+
     teams: [
       { id: "beius",   name: "CS Bihorul Beiuș",             city: "Beiuș",   county: "Bihor", lat: 46.6667, lng: 22.3500, stadium: FM },
-      { id: "ca",      name: "Club Atletic Oradea",          city: "Oradea",  county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: null },
-      { id: "tsa",     name: "ACS Transilvania Sport Academy",city: "Oradea", county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: "Transilvania Sport Academy / Oradea" },
-      { id: "dinamic", name: "ACS Dinamic Oradea",           city: "Oradea",  county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: null },
-      { id: "juventus",name: "CS Juventus Biharia",          city: "Biharia", county: "Bihor", lat: 47.1000, lng: 22.0000, stadium: null },
-      { id: "bors",    name: "CS Viitorul Borș",             city: "Borș",    county: "Bihor", lat: 47.1200, lng: 21.8500, stadium: null },
-      { id: "salonta", name: "CS Junioru 2017 Salonta",      city: "Salonta", county: "Bihor", lat: 46.8000, lng: 21.6667, stadium: null },
-      { id: "vlm",     name: "ACS Unirea Valea lui Mihai",   city: "Valea lui Mihai", county: "Bihor", lat: 47.5167, lng: 22.1500, stadium: "Unirea / Valea lui Mihai" },
-      { id: "marghita",name: "CS Viitorul Marghita",         city: "Marghita",county: "Bihor", lat: 47.3500, lng: 22.3333, stadium: null }
+      { id: "ca", colors: ["#16a34a","#111111"],      name: "Club Atletic Oradea",          city: "Oradea",  county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: null },
+      { id: "tsa", colors: ["#ffffff"],     name: "ACS Transilvania Sport Academy",city: "Oradea", county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: "Transilvania Sport Academy / Oradea" },
+      { id: "dinamic", colors: ["#1d4ed8"], name: "ACS Dinamic Oradea",           city: "Oradea",  county: "Bihor", lat: 47.0465, lng: 21.9189, stadium: null },
+      { id: "juventus", colors: ["#14c4b8"],name: "CS Juventus Biharia",          city: "Biharia", county: "Bihor", lat: 47.1000, lng: 22.0000, stadium: null },
+      { id: "bors", colors: ["#d71920"],    name: "CS Viitorul Borș",             city: "Borș",    county: "Bihor", lat: 47.1200, lng: 21.8500, stadium: null },
+      { id: "salonta", colors: ["#d71920"], name: "CS Junioru 2017 Salonta",      city: "Salonta", county: "Bihor", lat: 46.8000, lng: 21.6667, stadium: null },
+      { id: "vlm", colors: ["#d71920"],     name: "ACS Unirea Valea lui Mihai",   city: "Valea lui Mihai", county: "Bihor", lat: 47.5167, lng: 22.1500, stadium: "Unirea / Valea lui Mihai" },
+      { id: "marghita", colors: ["#38bdf8"],name: "CS Viitorul Marghita",         city: "Marghita",county: "Bihor", lat: 47.3500, lng: 22.3333, stadium: null }
     ],
     matches: [
       [2,  "2026-09-18", null, "beius",   "ca",       [9, 0]],
@@ -583,8 +464,10 @@ const JUN = {
 };
 
 const _l3=SEN["2026-2027"]; _l3.label="Liga 3 · 2026–2027"; _l3.comp="Liga 3 – Seria 8";
-_l3.matches.forEach(m=>{ if(m[6]===true){ m[2]+="?"; m[6]=null; } }); 
+_l3.matches.forEach(m=>{ if(m[6]===true){ m[2]+="?"; m[6]=null; } });
 const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
+</script>
+<script>
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -600,7 +483,6 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
     { weekday: "short", day: "numeric", month: "long", year: "numeric" });
   const byDate = (a, b) => (a.date || "9999").localeCompare(b.date || "9999") || a.round - b.round;
 
-  
   function outcome(m) {
     const [h, a] = m.score;
     const [me, them] = m.home === HOME_ID ? [h, a] : [a, h];
@@ -608,7 +490,6 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
   }
   const LABEL = { win: "Victorie", draw: "Egal", loss: "Înfrângere" };
 
-  
   const map = L.map("map", { minZoom: 6 }).setView([47.1, 22.9], 8);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, attribution: "&copy; contributori <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"
@@ -619,15 +500,20 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
   const homeLL = () => { const h = team(HOME_ID); return [h.lat, h.lng]; };
   const allBounds = () => L.latLngBounds(D().teams.map(t => [t.lat, t.lng]));
 
+  const conic = cols => cols && cols.length ? `conic-gradient(${cols.map((c, i) => `${c} ${i / cols.length * 100}% ${(i + 1) / cols.length * 100}%`).join(",")})` : "";
+  const dot = t => `<i class="dot" style="background:${conic(t.colors) || "#fff"}"></i>`;
+
   function buildMarkers() {
     layer.clearLayers(); markers = {};
     const groups = {};
     D().teams.forEach(t => (groups[t.city] ||= []).push(t));
     Object.entries(groups).forEach(([city, ts]) => {
       const isHome = ts.some(t => t.id === HOME_ID);
+
+      const bg = isHome || ts.length > 1 ? "" : conic(ts[0].colors);
       const icon = L.divIcon({
         className: "", iconSize: [22, 22], iconAnchor: [11, 11],
-        html: `<div class="pin ${isHome ? "home" : ""}"><i></i><span>${city}</span></div>`
+        html: `<div class="pin ${isHome ? "home" : ""}"><i${bg ? ` style="background:${bg}"` : ""}></i><span>${city}</span></div>`
       });
       const mk = L.marker([ts[0].lat, ts[0].lng], { icon, title: city, riseOnHover: true })
         .on("click", () => selectCity(city)).addTo(layer);
@@ -664,7 +550,6 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
     setTimeout(() => map.invalidateSize(), 60);
   }
 
-  
   function card(m) {
     const h = team(m.home), a = team(m.away), played = !!m.score, up = isUp(m);
     const cls = played ? outcome(m) : up ? "upcoming" : "unrec";
@@ -691,9 +576,9 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
     const ts = D().teams.filter(t => t.city === state.city);
     const t = team(state.teamId);
     const tabs = ts.length > 1
-      ? `<div class="tabs">${ts.map(x => `<button data-team="${x.id}" class="${x.id === t.id ? "on" : ""}">${x.name}</button>`).join("")}</div>` : "";
+      ? `<div class="tabs">${ts.map(x => `<button data-team="${x.id}" class="${x.id === t.id ? "on" : ""}">${dot(x)}${x.name}</button>`).join("")}</div>` : "";
     const head = `<button class="x" id="close" aria-label="Închide">✕</button>
-      <h2>${t.name}</h2><p class="sub">${t.city}, jud. ${t.county}</p>${tabs}
+      <h2>${dot(t)}${t.name}</h2><p class="sub">${t.city}, jud. ${t.county}</p>${tabs}
       <div class="info"><small>Stadion / bază sportivă (meciuri acasă)</small>${t.stadium || "Nespecificat"}<small><a href="https://www.openstreetmap.org/?mlat=${t.lat}&mlon=${t.lng}#map=13/${t.lat}/${t.lng}" target="_blank" rel="noopener">Vezi localitatea pe OpenStreetMap ↗</a></small></div>`;
 
     let body;
@@ -725,7 +610,6 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
     else if (b.dataset.team) { state.teamId = b.dataset.team; renderPanel(); }
   });
 
-  
   const nextMatch = () => matches().filter(isUp).sort(byDate)[0];
 
   function renderTop() {
@@ -739,24 +623,39 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
       b.textContent = `⚽ Următorul meci: ${team(n.home).name} – ${team(n.away).name} · ${d}${n.time ? ", " + n.time : ""}`;
       b.onclick = () => { state.filter = "all"; selectCity(o.city, o.id); };
     }
+    $("foot").textContent = `${D().label} · date introduse manual din ${D().sources}, verificate la ${D().updated} (nu se actualizează automat) · orele „provizorie” nu sunt confirmate · coordonatele sunt aproximative.`;
   }
 
   function goHome() { map.flyToBounds(allBounds(), { padding: [40, 40] }); }
   function reset() { state.filter = "all"; clearSelection(); goHome(); }
 
-  
   const sel = $("season");
   Object.keys(SEASONS).forEach(k => sel.add(new Option(SEASONS[k].label, k, false, k === state.season)));
-  sel.hidden = Object.keys(SEASONS).length < 2; 
+  sel.hidden = Object.keys(SEASONS).length < 2;
   sel.onchange = () => { state.season = sel.value; buildMarkers(); renderTop(); reset(); };
   $("home").onclick = goHome;
   $("reset").onclick = reset;
 
   buildMarkers(); renderTop(); renderPanel();
   map.fitBounds(allBounds(), { padding: [40, 40] });
-})();
 
+  const logo = $("logoBeius");
+  const logoFallback = () => { const s = document.createElement("span"); s.className = "logo"; s.textContent = "B"; logo.replaceWith(s); };
+  if (logo.complete && logo.naturalWidth === 0) logoFallback(); else logo.addEventListener("error", logoFallback);
+  $("burger").addEventListener("click", () => $("meniu").classList.toggle("open"));
+  $("meniu").addEventListener("click", () => $("meniu").classList.remove("open"));
+  const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+
+  const cap = $("cap");
+  let lastY = 0;
+  $("panel").addEventListener("scroll", e => {
+    const y = e.target.scrollTop;
+    cap.classList.toggle("hidden", y > lastY && y > 40);
+    lastY = y;
+  });
+  ["cap-zone", "cap"].forEach(id => $(id).addEventListener("mouseenter", () => cap.classList.remove("hidden")));
+})();
 </script>
 </body>
-<script src="js.js"></script>
 </html>
