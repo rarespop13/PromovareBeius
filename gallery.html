@@ -12,7 +12,7 @@
 <style>
     :root{
   --red:#d90404; --head-bg:rgba(217,4,4,.92); --on-head:#fff;
-  --bg:#f6f4f2; --card:#fff; --ink:#1a1a1d; --muted:#5d5d66; --line:#e4dfdb; --head:64px; --ratio:1/1;
+  --bg:#f6f4f2; --card:#a8a8a8; --ink:#1a1a1d; --muted:#5d5d66; --line:#e4dfdb; --head:64px; --ratio:1/1;
   --shadow:0 14px 40px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.12);
 }
 [data-theme="dark"]{
@@ -66,7 +66,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media (max-width:768px){
   #burger{display:block}
   #cap2{font-size:1.1rem}
-  #meniu{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#111;padding:10px 14px 16px;
+  #cap button{margin-left: 0;margin-left: auto;}
+  #meniu{position:absolute;right:0;flex-direction:column;background:#111;padding:10px 14px 16px;
     transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 12px 24px rgba(0,0,0,.4)}
   #meniu.open{transform:none;opacity:1;visibility:visible}
   .panoucls{color:#fff;padding:14px 16px;border-radius:12px;font-size:1.2rem}
@@ -94,7 +95,7 @@ footer a:hover{color:#fff;text-decoration:underline}
             <nav id="meniu" aria-label="Meniu principal" onclick="this.classList.remove('open')">
                 <a class="panoucls" href="gallery.html" id="curent">Galerie</a>
                 <a class="panoucls" href="#">Clasament</a>
-                <a class="panoucls" href="#">Hartă</a>
+                <a class="panoucls" href="Harta.html">Hartă</a>
                 <a class="panoucls" href="stadium.html">Stadion</a>
                 <a class="panoucls" href="index.html">Acasă</a>
             </nav>
@@ -252,49 +253,8 @@ footer a:hover{color:#fff;text-decoration:underline}
   <button id="lbNext" aria-label="Poza următoare"><i class="fa-solid fa-chevron-right"></i></button>
   <div id="lbCount"></div>
 </div>
-<script>
-(function () {
-  var lb = document.getElementById("lightbox"), big = document.getElementById("pozaMare"), cnt = document.getElementById("lbCount");
-  var group = [], idx = 0;
-  function show(i) {
-    idx = (i + group.length) % group.length;
-    big.src = group[idx].src; big.alt = group[idx].alt;
-    cnt.textContent = (idx + 1) + " / " + group.length;
-  }
-  function close() { lb.classList.remove("open"); }
-  document.querySelectorAll(".grid").forEach(function (g) {
-    var imgs = Array.prototype.slice.call(g.querySelectorAll("img"));
-    imgs.forEach(function (img, i) {
-      img.addEventListener("click", function () { group = imgs; show(i); lb.classList.add("open"); });
-    });
-  });
-  document.getElementById("lbPrev").onclick = function (e) { e.stopPropagation(); show(idx - 1); };
-  document.getElementById("lbNext").onclick = function (e) { e.stopPropagation(); show(idx + 1); };
-  document.getElementById("lbClose").onclick = close;
-  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
-  document.addEventListener("keydown", function (e) {
-    if (!lb.classList.contains("open")) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") show(idx - 1);
-    if (e.key === "ArrowRight") show(idx + 1);
-  });
-  var x0 = null;
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-    x0 = null;
-  });
-  var els = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
-    }, { threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-  } else els.forEach(function (el) { el.classList.add("in"); });
-})();
-</script>
+
 </body>
-<script src="js.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="js.js" defer></script>
 </html>
