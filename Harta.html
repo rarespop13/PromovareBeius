@@ -172,24 +172,10 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
 
 #cap, #cap * { box-sizing: border-box; }
 
-#cap {
-  position: fixed;
-  inset: 0 0 auto 0;
-  width: 100%;
-  height: calc(var(--head) + env(safe-area-inset-top, 0px));
-  padding: env(safe-area-inset-top, 0px) 14px 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--antet);
-  color: #fff;
-  border: 0;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, .3);
-  z-index: 1000;
-  transition: transform 0.4s ease;
-}
+#cap{background-color: var(--g); position:fixed;inset:0 0 auto 0;width:100%;height:calc(var(--head) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;
+  display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 2px 20px rgba(0,0,0,.3);z-index:1000;color:white;}
+
 #cap.hidden { transform: translateY(-70%); }
 
 #cap-zone {
@@ -262,14 +248,14 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
   border-radius: 999px;
   animation: none;
   transform: none;
-  color: white;
+  color: var(--text-antet);
   text-align: center;
   text-decoration: none;
-  font-family: "Oswald", sans-serif;
   font-size: 1.5rem;
   letter-spacing: .04em;
   cursor: pointer;
   transition: background .2s;
+  font-family:"Oswald",sans-serif;
 }
 .panoucls:hover,
 .panoucls:focus-visible {
@@ -282,6 +268,14 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
   color: var(--text);
 }
 .panoucls:hover p { text-decoration: underline; }
+#curent{
+    border-radius: 5px;
+    background:rgba(255, 255, 255, 0.215)
+}
+#curent:hover{
+    text-decoration: none;
+}
+
 
 #cap button svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #cap .logo{width:calc(var(--head) - 14px);height:calc(var(--head) - 14px);font-size:1.4rem}
