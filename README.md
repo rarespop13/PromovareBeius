@@ -12,7 +12,7 @@ https://rarespop13.github.io/PromovareBeius/
 - **Stadion**: prezentarea stadionului
 - **Galerie**: fotografii cu echipa
 - **Formular de contact** (trimis prin [FormSubmit](https://formsubmit.co))
-- **Temă deschisă / întunecată**, salvată între vizite
+- **Temă deschisă / întunecată**
 - **Design responsive**, cu meniu hamburger pe telefon
 - Poze care se măresc la apăsare
 
