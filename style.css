@@ -10,7 +10,7 @@
   --border-paddle: hsl(0, 100%, 16%);
   --text-poza: hsl(0, 0%, 0%);
   --select: hsl(0, 96%, 9%);
-  --bck-contact: hsl(0, 0%, 58%);
+  --bck-contact: hsl(0, 77%, 38%);
   --galerie-seniori: hsl(120, 100%, 41%);
   --border-snr: hsl(0, 0%, 50%);
   --negru: hsl(0, 0%, 0%);
@@ -20,6 +20,7 @@
   --card: #fff;
   --ink: #1a1a1d;
   --muted: #414147;
+  --muted2: #4141477c;
   --line: #e4dfdb;
   --head: 64px;
   --ratio: 1/1;
@@ -60,7 +61,7 @@ html::-webkit-scrollbar,
 body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 html.lenis,
 html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 body {
@@ -289,6 +290,18 @@ section { scroll-margin-top: 90px; }
   color: #fff;
   font-size: 1.4rem;
   animation: bob 1.8s ease-in-out infinite;
+}
+.scrollhint2{
+  position: fixed;
+  bottom: 522px;
+  z-index: 3;
+  color: var(--red);
+  font-size: 4.4rem;
+  animation: bob 1.8s ease-in-out infinite;
+  margin-left: 65%;
+  background-color: var(--bg);
+  border: 2px solid rgb(43, 43, 43);
+  border-radius: 9999px;
 }
 @keyframes bob { 50% { transform: translateY(8px); } }
 
@@ -585,6 +598,9 @@ footer a:hover { color: #fff; text-decoration: underline; }
   #lbPrev,
   #lbNext { width: 42px; height: 42px; }
   .csb-wrap { padding: 0; }
+  .scrollhint2{
+  margin-left: auto;
+}
 }
 
 @media (max-width: 520px) {
