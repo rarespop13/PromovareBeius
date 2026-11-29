@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CS Bihorul Beiuș – Harta meciurilor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<title>Harta meciurilor</title>
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap");
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-layer{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;outline-offset:1px}
 .leaflet-tile,.leaflet-marker-icon{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -44,7 +46,7 @@ html,body{height:100%}body{height:100%}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-rows:auto 1fr auto;height:100dvh;background:var(--bg);
-  color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  color:var(--txt);font: 400 1.05rem/1.75 "Oswald", system-ui, sans-serif;letter-spacing: 0.1em;}
 button,select{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);
   border-radius:8px;padding:6px 12px;cursor:pointer;transition:.15s}
 button:hover,select:hover{border-color:var(--g)}
@@ -119,7 +121,6 @@ footer{padding:6px 16px;font-size:.72rem;color:var(--mut);border-top:1px solid v
   @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
 
-:root{--bg:#0b0607;--card:#17100f;--line:#2e1a1d;--g:#e30b2b;--loss:#ff7a85}
 body{background:radial-gradient(1100px 480px at 85% -10%,rgba(227,11,43,.28),transparent 60%),#0b0607}
 .top{position:relative;background:linear-gradient(100deg,#a80019 0%,#e30b2b 55%,#86001a 100%);
   border-bottom:3px solid #fff;box-shadow:0 6px 26px rgba(227,11,43,.4)}
@@ -300,6 +301,10 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
+
+
+
 <body>
   <div id="head">
   <div id="cap">
@@ -312,7 +317,7 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
       <a class="panoucls" href="gallery.html">Galerie</a>
       <a class="panoucls" href="index.html">Acasă</a>
     </nav>
-    <button id="theme-toggle" type="button" aria-label="Schimbă tema"><svg id="tema" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <button id="theme-toggle" type="button" aria-label="Schimbă tema"><i class="fa-regular fa-moon" id="tema"></i></button>
     <button id="burger" type="button" aria-label="Deschide meniul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
   <div id="cap-zone"></div>
@@ -652,4 +657,5 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
 })();
 </script>
 </body>
+<script src="js.js"></script>
 </html>
