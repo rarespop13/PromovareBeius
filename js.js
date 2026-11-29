@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -9,12 +8,13 @@
     var root = document.documentElement;
     var icon = $("tema");
     var btn = $("theme-toggle");
-    if (!btn || !icon) return;
+    if (!btn) return;
+
+    if (icon) icon.className = "fa-regular fa-moon";
 
     function setTheme(t) {
       if (t === "dark") root.setAttribute("data-theme", "dark");
       else root.removeAttribute("data-theme");
-      icon.className = t === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon";
     }
 
     var saved = null;
@@ -25,6 +25,10 @@
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       setTheme(next);
       try { localStorage.setItem("tema", next); } catch (e) {}
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === "tema") setTheme(e.newValue === "dark" ? "dark" : "light");
     });
   }
 
@@ -122,7 +126,7 @@
             var t = document.querySelector(href);
             if (!t) return;
             e.preventDefault();
-            lenis.scrollTo(t, { duration: 1.5, easing: easeOutQuart });
+            lenis.scrollTo(t, { duration: 1.5, easing: easeOutQuart, offset: -80 });
           });
         });
       }
@@ -143,6 +147,7 @@
     if (!lb || !big) return;
 
     function close() { lb.classList.remove("open"); }
+    window.inchide = close;
 
     var prev = $("lbPrev");
     var next = $("lbNext");
@@ -191,7 +196,6 @@
         x0 = null;
       });
     } else {
-      /* --- mod simplu (index.html, stadium.html): o poză, click = închide --- */
       document.querySelectorAll("#echipa, #stadion, #pozele img").forEach(function (img) {
         img.addEventListener("click", function () {
           big.src = img.src;
