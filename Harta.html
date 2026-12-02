@@ -166,135 +166,138 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px;border:1px solid rgba(255,255,255,.7)}
 .panel h2 .dot{width:14px;height:14px;vertical-align:0}
 
-:root{--head:64px;--text-antet:#fff;--text:var(--txt);padding-top:0;
-  --antet:linear-gradient(100deg,rgba(168,0,25,.96) 0%,rgba(227,11,43,.96) 55%,rgba(134,0,26,.96) 100%)}
+:root{
+  --head:64px;
+  --text-antet:hsl(0,0%,100%);
+  --antet:hsl(0,98%,44%);
+  padding-top:0;
+}
+[data-theme="dark"]{
+  --text-antet:hsl(0,0%,0%);
+  --antet:hsl(198,78%,47%);
+}
 
 #head{position:relative;z-index:1200;padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
 
-#cap, #cap * { box-sizing: border-box; }
-
-#cap{background-color: var(--g); position:fixed;inset:0 0 auto 0;width:100%;height:calc(var(--head) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;
-  display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 2px 20px rgba(0,0,0,.3);z-index:1000;color:white;}
-
-#cap.hidden { transform: translateY(-70%); }
-
-#cap-zone {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 20px;
-  z-index: 999;
+#cap{
+  position:fixed;
+  inset:0 0 auto 0;
+  width:100%;
+  height:calc(var(--head) + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) 14px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--antet);
+  color:#fff;
+  border:0;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 2px 20px rgba(0,0,0,.3);
+  z-index:1000;
+  transition:transform .4s ease;
 }
+#cap, #cap *{box-sizing:border-box}
+#cap.hidden{transform:translateY(-70%)}
 
-#cap button {
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: none;
-  color: var(--text-antet);
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: background .2s;
-  margin-left: auto;
-}
-#cap button:hover { background: rgba(255, 255, 255, .2); }
+#cap-zone{position:fixed;top:0;left:0;width:100%;height:20px;z-index:999}
 
-#tema { color: var(--text-antet); }
-#burger { display: none; }
+#logoBeius{height:46px;width:auto;flex:0 0 auto;margin:0;cursor:pointer}
+#cap .logo{width:46px;height:46px;font-size:1.4rem;flex:0 0 auto}
+#cap2{display:none}
 
-#inapoi {
-  margin-left: 1%;
-  height: 50%;
-  width: 5%;
-  cursor: pointer;
-  transition: transform 0.4s ease;
-}
-#inapoi:hover { transform: scale(1.15); }
+#meniu{display:flex;align-items:center;gap:4px;min-width:0;margin:0}
 
-#logoBeius {
-  height: calc(var(--head) - 14px);
-  width: auto;
-  margin: 0;
-  cursor: pointer;
-}
-#curent{
-    border-radius: 5px;
-    background:rgba(255, 255, 255, 0.215)
-}
-#cap2 {
-  display: none;
-  margin-left: auto;
-  margin-right: 2%;
-  font-size: 2.5em;
-  color: var(--text-antet);
-}
-
-#meniu {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-}
-
-.panoucls {
-  display: block;
-  margin: 0;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 999px;
-  animation: none;
-  transform: none;
-  color: var(--text-antet);
-  text-align: center;
-  text-decoration: none;
-  font-size: 1.5rem;
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: background .2s;
+.panoucls{
+  display:block;
+  margin:0;
+  padding:8px 16px;
+  border:0;
+  border-radius:999px;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  white-space:nowrap;
   font-family:"Oswald",sans-serif;
+  font-size:1.5rem;
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition:background .2s;
 }
 .panoucls:hover,
-.panoucls:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-.panoucls p {
-  font-size: 1.5em;
-  color: var(--text);
-}
-.panoucls:hover p { text-decoration: underline; }
-#curent{
-    border-radius: 5px;
-    background:rgba(255, 255, 255, 0.215)
-}
-#curent:hover{
-    text-decoration: none;
+.panoucls:focus-visible{
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:6px;
 }
 
+#curent{border-radius:5px;background:rgba(255,255,255,.215)}
+#curent:hover{text-decoration:none}
 
+#cap button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:44px;
+  height:44px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:none;
+  color:var(--text-antet);
+  font-size:1.35rem;
+  cursor:pointer;
+  transition:background .2s;
+}
+#cap button:hover{background:rgba(255,255,255,.2)}
+#cap button i,
+#cap button svg{color:inherit;pointer-events:none}
 #cap button svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#cap .logo{width:calc(var(--head) - 14px);height:calc(var(--head) - 14px);font-size:1.4rem}
+#cap #theme-toggle{margin-left:auto}
+#cap #burger{display:none}
+#tema{color:var(--text-antet)}
+
 .top{justify-content:flex-start;background:var(--card);border-bottom:1px solid var(--line);box-shadow:none}
 .top::after{display:none}
 .top button,.top select,.top .chip{background:var(--bg);border-color:var(--line);color:var(--txt)}
 .top button:hover,.top select:hover{background:var(--g);border-color:var(--g);color:#fff}
 .top .next,.top .next:hover{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
 .top .next:hover{filter:brightness(1.12)}
-@media (max-width:900px){
-  #burger{display:block}
-  #cap2{display:block;margin:0;font-size:1.3em;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em}
-  #meniu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
-    padding:8px 14px 12px;background:var(--antet);box-shadow:0 12px 24px rgba(0,0,0,.35)}
-  #meniu.open{display:flex}
-  #theme-toggle{margin-left:auto}
-  #burger{margin-left:0}
+
+@media (max-width:1000px){
+  .panoucls{font-size:1.1rem;padding:8px 10px}
 }
+
+@media (max-width:768px){
+  #cap #burger{display:flex}
+  #meniu{
+    position:absolute;
+    top:100%;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    background:#111;
+    padding:10px 14px 16px;
+    box-shadow:0 12px 24px rgba(0,0,0,.4);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-12px);
+    transition:transform .3s,opacity .3s,visibility .3s;
+  }
+  #meniu.open{opacity:1;visibility:visible;transform:none}
+  .panoucls{width:100%;padding:14px 16px;border-radius:12px;color:#fff;font-size:1.2rem;text-align:left}
+  #logoBeius{height:46px}
+}
+
+@media (max-width:300px){
+  #cap{padding-left:8px;padding-right:8px;gap:6px}
+  #logoBeius{height:40px}
+  #cap button{width:38px;height:38px;font-size:1.2rem}
+}
+</style>
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -343,7 +346,7 @@ const _HOME_ID = "beius";
 const SEN = {
   "2026-2027": {
     label: "2026–2027",
-    updated: "28.11.2026",
+    updated: "29.11.2026",
     sources: "clasament.ro, Gazeta de Nord-Vest, BIHON, Graiul Maramureșului, Digisport (FRF)",
 
     teams: [
@@ -376,7 +379,7 @@ const SEN = {
       [12, "2026-11-06", "14:00", "dej",      "beius",     [0, 1]],
       [13, "2026-11-14", "14:00", "beius",    "viitorul",  [1, 1]],
       [14, "2026-11-21", "14:00", "tsa",      "beius",     [0, 0]],
-      [15, "2026-11-28", "14:00", "beius",    "tasnad",    null],
+      [15, "2026-11-28", "14:00", "beius",    "tasnad",    [3, 1]],
       [16, "2026-12-05", "14:00", "sighet",   "beius",     null, true],
       [17, "2026-12-12", "14:00", "beius",    "crisul",    null, true],
       [18, "2027-02-27", null,    "sanatatea","beius",     null],
@@ -394,7 +397,7 @@ const SRC = "frf-ajf.ro/bihor (AJF Bihor)";
 
 const JUN = {
   "U19 · 2026-2027": {
-    label: "U19 · 2026–2027", comp: "Juniori U19 Bihor", updated: "28.11.2026", sources: SRC,
+    label: "U19 · 2026–2027", comp: "Juniori U19 Bihor", updated: "29.11.2026", sources: SRC,
 
     teams: [
       { id: "beius",  name: "CS Bihorul Beiuș",            city: "Beiuș",       county: "Bihor", lat: 46.6667, lng: 22.3500, stadium: FM },
