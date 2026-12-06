@@ -37,7 +37,6 @@
 .leaflet-container{background:#0f1316;background-image:linear-gradient(#1a2026 1px,transparent 1px),linear-gradient(90deg,#1a2026 1px,transparent 1px);background-size:48px 48px}
 html,body{height:100%}body{height:100%}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-
 :root{--bg:#0b0d0f;--card:#14181c;--line:#242b32;--txt:#f3f5f7;--mut:#9aa5b1;
   --g:#e11d2e;--win:#22c55e;--draw:#8b949e;--loss:#ef4444}
 [data-theme="dark"] {
@@ -63,13 +62,10 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--g)}
 .chip{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--card);
   border:1px solid var(--line);font-size:.85rem}
 .next{border-color:var(--g);text-align:left}
-
 main{display:grid;grid-template-columns:1fr 400px;min-height:0}
 #map{min-height:0;background:#111}
-
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 .leaflet-container{font:inherit}
-
 .pin{position:relative;width:22px;height:22px}
 .pin i{display:block;width:22px;height:22px;border-radius:50%;background:#e5e7eb;
   border:3px solid #0b0d0f;box-shadow:0 0 0 2px var(--g);transition:transform .2s}
@@ -80,7 +76,6 @@ main{display:grid;grid-template-columns:1fr 400px;min-height:0}
 .pin.sel i{background:var(--g);animation:pulse 1.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 2px var(--g),0 0 0 2px rgba(225,29,46,.7)}
   100%{box-shadow:0 0 0 2px var(--g),0 0 0 16px rgba(225,29,46,0)}}
-
 .panel{position:relative;overflow:auto;padding:18px;background:var(--bg);
   border-left:1px solid var(--line);animation:slide .25s ease}
 @keyframes slide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
@@ -111,7 +106,6 @@ main{display:grid;grid-template-columns:1fr 400px;min-height:0}
 .win .tag{color:var(--win)}.draw .tag{color:var(--draw)}.loss .tag{color:var(--loss)}
 .empty-msg{color:var(--mut);font-size:.9rem}
 footer{padding:6px 16px;font-size:.72rem;color:var(--mut);border-top:1px solid var(--line)}
-
 @media (max-width:800px){
   main{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .panel{max-height:45dvh;border-left:0;border-top:1px solid var(--line);animation-name:up}
@@ -120,7 +114,6 @@ footer{padding:6px 16px;font-size:.72rem;color:var(--mut);border-top:1px solid v
   .ctrl button,.ctrl select,.chip{font-size:.8rem;padding:5px 9px}
   @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
-
 body{background:radial-gradient(1100px 480px at 85% -10%,rgba(227,11,43,.28),transparent 60%),#0b0607}
 .top{position:relative;background:linear-gradient(100deg,#a80019 0%,#e30b2b 55%,#86001a 100%);
   border-bottom:3px solid #fff;box-shadow:0 6px 26px rgba(227,11,43,.4)}
@@ -134,7 +127,6 @@ body{background:radial-gradient(1100px 480px at 85% -10%,rgba(227,11,43,.28),tra
 .top .next{background:#fff;color:#b3001b;font-weight:700;border-color:#fff}
 .top .next:hover{background:#ffe9ec}
 select option{color:#111;background:#fff}
-
 .leaflet-container{background-color:#0d0809;
   background-image:linear-gradient(#1f1215 1px,transparent 1px),linear-gradient(90deg,#1f1215 1px,transparent 1px)}
 .leaflet-bar a{background:#17100f}.leaflet-bar a:hover{background:var(--g)}
@@ -145,7 +137,6 @@ select option{color:#111;background:#fff}
 .pin.sel i{background:var(--g);border-color:#fff;animation:pulse2 1.4s ease-out infinite}
 @keyframes pulse2{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(227,11,43,.8)}
   100%{box-shadow:0 0 0 2px #fff,0 0 0 18px rgba(227,11,43,0)}}
-
 .panel{background:linear-gradient(180deg,#150b0d,#0b0607);border-left:3px solid var(--g)}
 .panel h2{font-size:1.4rem;text-transform:uppercase;letter-spacing:.03em}
 .panel h3{color:#fff;display:flex;align-items:center;gap:8px}
@@ -162,10 +153,8 @@ select option{color:#111;background:#fff}
 .win .score{background:var(--win);color:#04120a}.draw .score{background:var(--draw);color:#fff}
 .loss .score{background:var(--loss);color:#2a0004}
 footer{background:#0b0607;border-top:1px solid #3a1c21}
-
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px;border:1px solid rgba(255,255,255,.7)}
 .panel h2 .dot{width:14px;height:14px;vertical-align:0}
-
 :root{
   --head:64px;
   --text-antet:hsl(0,0%,100%);
@@ -176,9 +165,7 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
   --text-antet:hsl(0,0%,0%);
   --antet:hsl(198,78%,47%);
 }
-
 #head{position:relative;z-index:1200;padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
-
 #cap{
   position:fixed;
   inset:0 0 auto 0;
@@ -199,15 +186,11 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
 }
 #cap, #cap *{box-sizing:border-box}
 #cap.hidden{transform:translateY(-70%)}
-
 #cap-zone{position:fixed;top:0;left:0;width:100%;height:20px;z-index:999}
-
 #logoBeius{height:46px;width:auto;flex:0 0 auto;margin:0;cursor:pointer}
 #cap .logo{width:46px;height:46px;font-size:1.4rem;flex:0 0 auto}
 #cap2{display:none}
-
 #meniu{display:flex;align-items:center;gap:4px;min-width:0;margin:0}
-
 .panoucls{
   display:block;
   margin:0;
@@ -230,10 +213,8 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
   text-decoration-thickness:2px;
   text-underline-offset:6px;
 }
-
 #curent{border-radius:5px;background:rgba(255,255,255,.215)}
 #curent:hover{text-decoration:none}
-
 #cap button{
   display:flex;
   align-items:center;
@@ -258,18 +239,15 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
 #cap #theme-toggle{margin-left:auto}
 #cap #burger{display:none}
 #tema{color:var(--text-antet)}
-
 .top{justify-content:flex-start;background:var(--card);border-bottom:1px solid var(--line);box-shadow:none}
 .top::after{display:none}
 .top button,.top select,.top .chip{background:var(--bg);border-color:var(--line);color:var(--txt)}
 .top button:hover,.top select:hover{background:var(--g);border-color:var(--g);color:#fff}
 .top .next,.top .next:hover{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
 .top .next:hover{filter:brightness(1.12)}
-
 @media (max-width:1000px){
   .panoucls{font-size:1.1rem;padding:8px 10px}
 }
-
 @media (max-width:768px){
   #cap #burger{display:flex}
   #meniu{
@@ -291,14 +269,12 @@ footer{background:#0b0607;border-top:1px solid #3a1c21}
   .panoucls{width:100%;padding:14px 16px;border-radius:12px;color:#fff;font-size:1.2rem;text-align:left}
   #logoBeius{height:46px}
 }
-
 @media (max-width:300px){
   #cap{padding-left:8px;padding-right:8px;gap:6px}
   #logoBeius{height:40px}
   #cap button{width:38px;height:38px;font-size:1.2rem}
 }
 </style>
-
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
