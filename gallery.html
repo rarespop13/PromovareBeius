@@ -27,14 +27,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.75 "Inter
 h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:700;line-height:1.15;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-
 main{max-width:1100px;margin:0 auto;padding:calc(var(--head) + env(safe-area-inset-top,0px) + 32px) 18px 0}
 .intro h2{font-size:clamp(2rem,7vw,3rem);color:var(--red)}
 .intro p{color:var(--muted);margin:6px 0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
 .chips a{padding:8px 16px;border-radius:999px;border:2px solid var(--red);color:var(--ink);text-decoration:none;font:500 .95rem "Oswald",sans-serif;letter-spacing:.04em;transition:background .2s,color .2s}
 .chips a:hover{background:var(--red);color:var(--on-head)}
-
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px;margin-bottom:40px}
 .card h2{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--red)}
 .card h2 span{color:var(--ink);font-weight:500}
@@ -42,14 +40,12 @@ main{max-width:1100px;margin:0 auto;padding:calc(var(--head) + env(safe-area-ins
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .grid img{display:block;width:100%;aspect-ratio:var(--ratio);object-fit:cover;border-radius:12px;cursor:pointer;background:var(--line);transition:transform .3s,box-shadow .3s}
 .grid img:hover{transform:scale(1.04);box-shadow:var(--shadow);position:relative;z-index:1}
-
 footer{background:#0f0f11;color:#cfcfd4;text-align:center;padding:36px 18px calc(36px + env(safe-area-inset-bottom,0px))}
 footer img{height:64px;width:auto}
 footer p{margin:10px 0 0;font-size:.95rem}
 footer nav{display:flex;justify-content:center;gap:20px;margin-top:14px;flex-wrap:wrap}
 footer a{text-decoration:none}
 footer a:hover{color:#fff;text-decoration:underline}
-
 #lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.94);justify-content:center;align-items:center;touch-action:pan-y}
 #lightbox.open{display:flex}
 #pozaMare{max-width:94%;max-height:84%;border-radius:12px;user-select:none}
@@ -59,10 +55,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 #lbPrev{left:12px;top:50%;translate:0 -50%}
 #lbNext{right:12px;top:50%;translate:0 -50%}
 #lbCount{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));color:#fff;font-size:.95rem}
-
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
-
 @media (max-width:768px){
   #burger{display:block}
   #cap2{font-size:1.1rem}
