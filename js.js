@@ -4,17 +4,18 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var ICON_MOON = '<svg id="tema" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var ICON_MOON_FILLED = '<svg id="tema" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
   function initTheme() {
     var root = document.documentElement;
-    var icon = $("tema");
     var btn = $("theme-toggle");
     if (!btn) return;
-
-    if (icon) icon.className = "fa-regular fa-moon";
 
     function setTheme(t) {
       if (t === "dark") root.setAttribute("data-theme", "dark");
       else root.removeAttribute("data-theme");
+      btn.innerHTML = t === "dark" ? ICON_MOON_FILLED : ICON_MOON;
     }
 
     var saved = null;
@@ -227,12 +228,40 @@
     }
   }
 
+  function initScrollHint() {
+    var btn = document.querySelector(".scrollhint2");
+    var footer = document.querySelector("footer");
+    if (!btn || !footer) return;
+
+    var gap = 16;
+    var queued = false;
+
+    function place() {
+      queued = false;
+      var overlap = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      btn.style.bottom = "calc(" + (gap + overlap) + "px + env(safe-area-inset-bottom, 0px))";
+    }
+
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(place);
+    }
+
+    place();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+  }
+
   function init() {
     initTheme();
     initHero();
     initScroll();
     initLightbox();
     initReveal();
+    initScrollHint();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
