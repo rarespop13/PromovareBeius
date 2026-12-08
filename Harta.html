@@ -601,7 +601,7 @@ const SEASONS={ "Liga 3 · 2026-2027":_l3, ...JUN };
       b.textContent = `⚽ Următorul meci: ${team(n.home).name} – ${team(n.away).name} · ${d}${n.time ? ", " + n.time : ""}`;
       b.onclick = () => { state.filter = "all"; selectCity(o.city, o.id); };
     }
-    $("foot").textContent = `${D().label} · date introduse manual din ${D().sources}, verificate la ${D().updated} (nu se actualizează automat) · orele „provizorie” nu sunt confirmate · coordonatele sunt aproximative.`;
+    $("foot").textContent = `${D().label} · date introduse manual din ${D().sources}, verificate la ${D().updated} · orele „provizorie” nu sunt confirmate · coordonatele sunt aproximative.`;
   }
 
   function goHome() { map.flyToBounds(allBounds(), { padding: [40, 40] }); }
