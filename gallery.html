@@ -9,77 +9,6 @@
     <link rel="icon" type="image/png" href="Poze/logoBeius.png"> 
     <title>Galerie foto | CS Bihorul Beiuș</title>
 </head>
-<style>
-    :root{
-  --red:#d90404; --head-bg:rgba(217,4,4,.92); --on-head:#fff;
-  --bg:#f6f4f2; --card:#a8a8a8; --ink:#1a1a1d; --muted:#5d5d66; --line:#e4dfdb; --head:64px; --ratio:1/1;
-  --shadow:0 14px 40px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.12);
-}
-[data-theme="dark"]{
-  --red:hsl(198,78%,47%); --head-bg:hsla(198,78%,47%,.92); --on-head:#000;
-  --bg:#0f0f11; --card:#1a1a1e; --ink:#f2f2f2; --muted:#a8a8b0; --line:#2c2c32;
-  --shadow:0 14px 44px hsla(0, 0%, 19%, 0.28), 0 2px 8px rgba(0, 0, 0, .6);
-}
-*{box-sizing:border-box}
-html{scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px);overflow-x:hidden}
-html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.75 "Inter",system-ui,sans-serif;transition:background .3s,color .3s;overflow-x:clip}
-h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:700;line-height:1.15;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-main{max-width:1100px;margin:0 auto;padding:calc(var(--head) + env(safe-area-inset-top,0px) + 32px) 18px 0}
-.intro h2{font-size:clamp(2rem,7vw,3rem);color:var(--red)}
-.intro p{color:var(--muted);margin:6px 0 20px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
-.chips a{padding:8px 16px;border-radius:999px;border:2px solid var(--red);color:var(--ink);text-decoration:none;font:500 .95rem "Oswald",sans-serif;letter-spacing:.04em;transition:background .2s,color .2s}
-.chips a:hover{background:var(--red);color:var(--on-head)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px;margin-bottom:40px}
-.card h2{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--red)}
-.card h2 span{color:var(--ink);font-weight:500}
-.sub{margin:4px 0 20px;color:var(--muted);font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.grid img{display:block;width:100%;aspect-ratio:var(--ratio);object-fit:cover;border-radius:12px;cursor:pointer;background:var(--line);transition:transform .3s,box-shadow .3s}
-.grid img:hover{transform:scale(1.04);box-shadow:var(--shadow);position:relative;z-index:1}
-footer{background:#0f0f11;color:#cfcfd4;text-align:center;padding:36px 18px calc(36px + env(safe-area-inset-bottom,0px))}
-footer img{height:64px;width:auto}
-footer p{margin:10px 0 0;font-size:.95rem}
-footer nav{display:flex;justify-content:center;gap:20px;margin-top:14px;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{color:#fff;text-decoration:underline}
-#lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.94);justify-content:center;align-items:center;touch-action:pan-y}
-#lightbox.open{display:flex}
-#pozaMare{max-width:94%;max-height:84%;border-radius:12px;user-select:none}
-#lightbox button{position:absolute;background:rgba(255,255,255,.14);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.3rem;cursor:pointer}
-#lightbox button:hover{background:rgba(255,255,255,.3)}
-#lbClose{top:calc(14px + env(safe-area-inset-top,0px));right:14px}
-#lbPrev{left:12px;top:50%;translate:0 -50%}
-#lbNext{right:12px;top:50%;translate:0 -50%}
-#lbCount{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));color:#fff;font-size:.95rem}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-@media (max-width:768px){
-  #burger{display:block}
-  #cap2{font-size:1.1rem}
-  #cap button{margin-left: 0;margin-left: auto;}
-  #meniu{position:absolute;right:0;flex-direction:column;background:#111;padding:10px 14px 16px;
-    transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 12px 24px rgba(0,0,0,.4)}
-  #meniu.open{transform:none;opacity:1;visibility:visible}
-  .panoucls{color:#fff;padding:14px 16px;border-radius:12px;font-size:1.2rem}
-  .card{padding:20px 14px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  #lbPrev,#lbNext{width:42px;height:42px}
-}
-@media (max-width:300px){
-  #cap{padding-left:8px;padding-right:8px;gap:6px}
-  #logoBeius{height:40px}
-  #cap2{display:none}
-  #theme-toggle{margin-left:auto}
-}
-@media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-}
-</style>
 <body>
     <div id="corp">
         <div id="cap-zone"></div>
@@ -249,7 +178,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <button id="lbNext" aria-label="Poza următoare"><i class="fa-solid fa-chevron-right"></i></button>
   <div id="lbCount"></div>
 </div>
-<a class="scrollhint2" href="#galeriefoto" aria-label="Mergi la istorie"><i class="fa-solid fa-arrow-up-long"></i></a>
+<a class="scrollhint2" href="#galeriefoto" aria-label="Mergi la istorie"><i class="fa-solid fa-circle-arrow-up"></i></a>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script src="js.js" defer></script>
