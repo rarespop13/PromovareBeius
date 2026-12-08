@@ -293,15 +293,22 @@ section { scroll-margin-top: 90px; }
 }
 .scrollhint2{
   position: fixed;
-  bottom: 522px;
+  right: 2%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 3;
-  color: var(--red);
-  font-size: 4.4rem;
+  display: block;
+  width: 1em;
+  height: 1em;
+  font-size: 5.4rem;
+  line-height: 1;
+  color: var(--negru);
+  background: radial-gradient(circle closest-side, var(--bg) 70%, transparent 71%);
+  border-radius: 50%;
   animation: bob 1.8s ease-in-out infinite;
-  margin-left: 65%;
-  background-color: var(--bg);
-  border: 2px solid rgb(43, 43, 43);
-  border-radius: 9999px;
+}
+.scrollhint2 > * {
+  display: block;
+  pointer-events: none;
 }
 @keyframes bob { 50% { transform: translateY(8px); } }
 
@@ -599,7 +606,7 @@ footer a:hover { color: #fff; text-decoration: underline; }
   #lbNext { width: 42px; height: 42px; }
   .csb-wrap { padding: 0; }
   .scrollhint2{
-  margin-left: auto;
+    margin-right: 2%;
 }
 }
 
