@@ -4,8 +4,30 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var ICON_MOON = '<svg id="tema" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  var ICON_MOON_FILLED = '<svg id="tema" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var ICON_MOON = '<svg id="tema" viewBox="0 0 24 24" width="1em" height="1em" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var ICON_MOON_FILLED = '<svg id="tema" viewBox="0 0 24 24" width="1em" height="1em" style="fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+  function swapImages(dark) {
+    document.querySelectorAll("img[data-src-dark]").forEach(function (img) {
+      if (!img.dataset.srcLight) img.dataset.srcLight = img.getAttribute("src");
+      var target = dark && img.dataset.srcDark ? img.dataset.srcDark : img.dataset.srcLight;
+
+      var fig = img.closest("figure");
+      var cap = fig ? fig.querySelector("figcaption") : null;
+      var node = cap && cap.lastChild && cap.lastChild.nodeType === 3 ? cap.lastChild : null;
+      if (node && img.dataset.captionDark) {
+        if (img.dataset.captionLight === undefined) img.dataset.captionLight = node.nodeValue;
+        node.nodeValue = dark ? " " + img.dataset.captionDark : img.dataset.captionLight;
+      }
+
+      if (img.getAttribute("src") === target) return;
+      img.onerror = function () {
+        img.onerror = null;
+        img.setAttribute("src", img.dataset.srcLight);
+      };
+      img.setAttribute("src", target);
+    });
+  }
 
   function initTheme() {
     var root = document.documentElement;
@@ -16,6 +38,7 @@
       if (t === "dark") root.setAttribute("data-theme", "dark");
       else root.removeAttribute("data-theme");
       btn.innerHTML = t === "dark" ? ICON_MOON_FILLED : ICON_MOON;
+      swapImages(t === "dark");
     }
 
     var saved = null;
@@ -112,6 +135,14 @@
 
   function easeOutQuart(x) { return 1 - Math.pow(1 - x, 4); }
 
+  function anchorOffset(a) {
+    var chips = a.closest(".chips");
+    if (chips && getComputedStyle(chips).position === "sticky") {
+      return -((parseFloat(getComputedStyle(chips).top) || 0) + chips.offsetHeight + 12);
+    }
+    return -80;
+  }
+
   function initScroll() {
     try {
       if (window.Lenis && !reduceMotion) {
@@ -127,7 +158,7 @@
             var t = document.querySelector(href);
             if (!t) return;
             e.preventDefault();
-            lenis.scrollTo(t, { duration: 1.5, easing: easeOutQuart, offset: -80 });
+            lenis.scrollTo(t, { duration: 1.5, easing: easeOutQuart, offset: anchorOffset(a) });
           });
         });
       }
@@ -255,6 +286,24 @@
     if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
   }
 
+  function initMenu() {
+    var menu = $("meniu");
+    var burger = $("burger");
+    if (!menu) return;
+
+    function close() { menu.classList.remove("open"); }
+
+    function outside(e) {
+      if (!menu.classList.contains("open")) return;
+      if (menu.contains(e.target) || (burger && burger.contains(e.target))) return;
+      close();
+    }
+
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("click", outside);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
   function init() {
     initTheme();
     initHero();
@@ -262,6 +311,7 @@
     initLightbox();
     initReveal();
     initScrollHint();
+    initMenu();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
