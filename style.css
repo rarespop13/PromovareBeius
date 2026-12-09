@@ -398,7 +398,7 @@ figure { margin: 48px 0 0; text-align: center; }
 #echipa:hover,
 #stadion:hover { transform: scale(1.01); }
 figcaption,
-#textpoza { margin: 12px 0 0; color: var(--muted); font-size: .95rem; }
+#textpoza { margin: 12px 0 12px; color: var(--muted); font-size: .95rem; }
 
 #stdgalerie { margin: 48px 0 56px; }
 #stdgalerie .sub { margin: 0 0 20px; }
@@ -582,9 +582,10 @@ footer a:hover { color: #fff; text-decoration: underline; }
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    background: #111;
+    background: var(--red-dark);
     padding: 10px 14px 16px;
     box-shadow: 0 12px 24px rgba(0, 0, 0, .4);
+    border-radius: 5px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-12px);
@@ -606,8 +607,54 @@ footer a:hover { color: #fff; text-decoration: underline; }
   #lbNext { width: 42px; height: 42px; }
   .csb-wrap { padding: 0; }
   .scrollhint2{
-    margin-right: 2%;
-}
+      margin-right: 2%;
+  } 
+  .scrollhint2 {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+    color: var(--ink);
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(128, 128, 128, .3);
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  }
+
+  .intro { display: contents; }
+
+  .chips {
+    position: sticky;
+    top: calc(var(--head) + env(safe-area-inset-top, 0px) + 6px);
+    z-index: 900;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 0 0 24px;
+    padding: 8px;
+    border: 1px solid rgba(128, 128, 128, .3);
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+    border-radius: 20px;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+  .chips a {
+    min-width: 0;
+    padding: 5px 6px;
+    font-size: .8rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  main:has(.chips) section {
+    scroll-margin-top: calc(var(--head) + env(safe-area-inset-top, 0px) + 112px);
+  }
 }
 
 @media (max-width: 520px) {
